@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  mailtrap-local:
+    image: axllent/mailpit:latest
+    container_name: masterhaul-mailpit
+    ports:
+      - "1025:1025" # SMTP server port (where your app sends emails)
+      - "8025:8025" # Web UI port (where you view the emails)
+    environment:
+      - MP_MAX_MESSAGES=500
+      - MP_DATABASE_MEMORY=1
+    restart: unless-stopped

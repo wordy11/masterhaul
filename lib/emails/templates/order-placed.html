@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Manifest Order Compiled // Awaiting Payment</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace; color: #E2E8F0; }
+    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
+    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 30px; }
+    .header { font-size: 11px; color: #FF2E93; font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
+    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 15px; }
+    .receipt-box { background-color: #0D0F12; border: 1px solid #1F262E; padding: 20px; margin-bottom: 25px; }
+    .gateway-vault { background-color: #13171C; border: 1px dashed #1F262E; padding: 15px; font-size: 11px; margin-top: 15px; text-align: center; }
+    .vault-address { color: #00F0FF; font-weight: bold; font-size: 13px; margin-top: 5px; word-break: break-all; letter-spacing: 1px; }
+    .btn-action { display: block; background-color: rgba(0, 240, 255, 0.1); border: 2px solid #00F0FF; color: #00F0FF; text-decoration: none; text-align: center; padding: 14px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="container">
+      <div class="header">RADAR // INGESTION_GATEWAY</div>
+      <div class="title">Secure Transport Order Placed</div>
+      <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 20px;">
+        Payload routing metrics are locked under <strong>TIER {{ServiceTier}} ({{ServiceTitle}})</strong> clearance parameters. The network ledger is holding the asset pipeline in escrow pending settlement execution.
+      </p>
+      
+      <div class="receipt-box">
+        <table width="100%" cellspacing="0" cellpadding="0" style="font-family: monospace; font-size: 12px;">
+          <tr>
+            <td style="padding: 6px 0; color: #64748B;">TRACKING ID:</td>
+            <td style="padding: 6px 0; color: #00F0FF; font-weight: bold; text-align: right;">{{TrackingID}}</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 0; color: #64748B;">CURRENT STATUS:</td>
+            <td style="padding: 6px 0; color: #FF2E93; font-weight: bold; text-align: right;">AWAITING PAYMENT</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 0; color: #64748B;">FLIGHT DISTANCE:</td>
+            <td style="padding: 6px 0; color: #FFFFFF; text-align: right;">{{Distance}} KM</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 0; color: #64748B;">CARGO WEIGHT:</td>
+            <td style="padding: 6px 0; color: #FFFFFF; text-align: right;">{{Weigth}} KG</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 0; color: #64748B; font-weight: bold;">TOTAL ESCROW VALUE:</td>
+            <td style="padding: 6px 0; color: #FFFFFF; font-weight: bold; text-align: right; font-size: 15px;">{{Price}} USD</td>
+          </tr>
+        </table>
+      </div>
+
+      <a href="{{TrackingLink}}" class="btn-action">EXECUTE PAYMENT →</a>
+      
+      <div class="footer">
+        MASTERHAUL LOGISTICS INC // AUTOMATED PLACEMENT PROTOCOLS
+      </div>
+    </div>
+  </div>
+</body>
+</html>

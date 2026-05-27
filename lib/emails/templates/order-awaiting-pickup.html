@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Final Discharge Completed // Terminal Handover</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace; color: #E2E8F0; }
+    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
+    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 30px; }
+    .header { font-size: 11px; color: #10B981; font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
+    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 15px; }
+    .pipeline-grid { margin: 25px 0; background: #0D0F12; border: 1px solid #1F262E; padding: 20px; }
+    .log-item { margin-bottom: 15px; font-size: 12px; }
+    .log-item:last-child { margin-bottom: 0; }
+    .log-header { font-weight: bold; }
+    .log-desc { font-size: 11px; color: #64748B; margin-top: 3px; padding-left: 24px; }
+    
+    /* Button Layout Mechanics */
+    .action-container { text-align: center; margin: 25px 0; }
+    .btn-action { display: block; background-color: rgba(16, 185, 129, 0.05); border: 2px solid #10B981; color: #10B981 !important; text-decoration: none; text-align: center; padding: 14px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: all 0.15s ease-in-out; }
+    .btn-action:hover { background-color: #10B981; color: #07090C !important; }
+    
+    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="container">
+      <div class="header">LOGISTICS // FINAL_HANDOVER_PENDING</div>
+      <div class="title">Handover Authorized & Awaiting Final Discharge</div>
+      
+      <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 20px;">
+        Manifest entry <span style="color: #10B981; font-weight: bold;">{{TrackingID}}</span> has closed its session loop. Awaiting pickup.
+      </p>
+
+      <div class="pipeline-grid">
+        <!-- Log Node 3 -->
+        <div class="log-item">
+          <div class="log-header" style="color: #10B981;">[✓] 3 // IN TRANSIT // AIR ESCORT</div>
+          <div class="log-desc">Cross-border flight plan active. Scanning transit airspace for anomalies.</div>
+        </div>
+        <!-- Log Node 4 -->
+        <div class="log-item">
+          <div class="log-header" style="color: #10B981;">[✓] 4 // DESTINATION ARRIVAL</div>
+          <div class="log-desc">Cargo safely offloaded into terminal lockbox array. Awaiting target clearance.</div>
+        </div>
+        <!-- Log Node 5 (FINAL COMPLETED ACTIVE STAGE) -->
+        <div class="log-item">
+          <div class="log-header" style="color: #10B981;">[✓] 5 // FINAL DISCHARGE COMPLETED</div>
+          <div class="log-desc" style="color: #A7F3D0;">Handover will be authorized via uploaded identity documents. Delivery pipeline awaiting termination.</div>
+        </div>
+      </div>
+
+      <!-- Live Tracking Terminal Action Button Wrapper -->
+      <div class="action-container">
+        <!--[if mso]>
+        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{TrackingLink}}" style="height:45px;v-text-anchor:middle;width:536px;" arcsize="0%" strokecolor="#10B981" fillcolor="#0A1A14">
+          <w:anchorlock/>
+          <center style="color:#10B981;font-family:monospace;font-size:12px;font-weight:bold;letter-spacing:1px;">VIEW LIVE ROUTE PROGRESSION →</center>
+        </v:roundrect>
+        <![endif]-->
+        <!--[if !mso]><!-->
+        <a href="{{TrackingLink}}" class="btn-action">VIEW LIVE ROUTE PROGRESSION →</a>
+        <!--<![endif]-->
+      </div>
+
+      <p style="font-size: 12px; color: #64748B; text-align: center; margin-top: 25px; font-style: italic;">
+        All telemetry pipelines are now disconnected. Thank you for utilizing Masterhaul Logistics.
+      </p>
+      
+      <div class="footer">
+        MASTERHAUL LOGISTICS INC // COLD STORAGE ARRAY CLOSURE
+      </div>
+    </div>
+  </div>
+</body>
+</html>
