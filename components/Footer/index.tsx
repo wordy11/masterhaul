@@ -26,7 +26,7 @@ const Footer = () => {
               <Image
                 width={120}
                 height={40}
-                src="/images/logo/logo-dark.svg"
+                src="/images/logo/logo.jpg"
                 alt="Master Haul Operational Logo"
                 className="opacity-90 tracking-widest"
               />
