@@ -43,7 +43,7 @@ export class ProductionSmtpAdapter implements IMailerService {
   public async sendDynamicEmail(options: MailOptions): Promise<void> {
     try {
       const fromName = process.env.SMTP_FROM_NAME || "Logistics Node";
-      const fromUser = process.env.SMTP_USER!;
+      const fromUser = process.env.SMTP_FROM_EMAIL!;
       const htmlOutput = await this.compileTemplate(options.templateName, options.bindings);
 
       const info = await this.transporter.sendMail({
@@ -54,6 +54,7 @@ export class ProductionSmtpAdapter implements IMailerService {
       });
 
       console.log(`[PRODUCTION SMTP ADAPTER] Dispatched Message ID: ${info.messageId}`);
+      console.log(info)
     } catch (err) {
       console.error(`[PRODUCTION SMTP ADAPTER ERROR]`, err);
       throw err;

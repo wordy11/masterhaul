@@ -9,7 +9,7 @@ export class MailerFactory {
   public static getMailer(): IMailerService {
     if (!this.instance) {
       // Determine runtime context using a clear flag
-      const isLocalTesting = process.env.NODE_ENV === "development" || process.env.USE_MAILPIT === "true";
+      const isLocalTesting = process.env.USE_MAILPIT === "true";
 
       if (isLocalTesting) {
         console.log("[MAIL INITIALIZATION] Bootstrapping Mailpit Adapter for local development.");

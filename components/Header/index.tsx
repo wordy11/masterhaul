@@ -49,7 +49,7 @@ const Header = () => {
             <Image
               src="/images/logo/logo.jpg"
               alt="Master Haul Logo"
-              width={145}
+              width={60}
               height={32}
               className="w-full"
               priority
