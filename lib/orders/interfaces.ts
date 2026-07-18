@@ -19,6 +19,7 @@ export interface OrderDocument {
   serviceTierId: string;
   weightKg: number;
   distanceKm: number;
+  imageUrls: string[];
   cost: number;
   status: OrderStatus;
   isPaid: boolean; // <-- Added flag context

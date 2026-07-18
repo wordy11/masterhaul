@@ -47,10 +47,10 @@ export async function POST(request: NextRequest) {
     
     // 2. Parse payload frame directly from incoming text request stream
     const body = await request.json();
-    const { receiverEmail, fromHubId, destinationHubId, serviceTierId, weightKg, distanceKm } = body;
+    const { receiverEmail, fromHubId, destinationHubId, serviceTierId, weightKg, imageUrls } = body;
 
     // 3. Structural validation check gate
-    if (!receiverEmail || !fromHubId || !destinationHubId || !serviceTierId || weightKg === undefined) {
+    if (!receiverEmail || !fromHubId || !destinationHubId || !serviceTierId || weightKg === undefined ) {
       return NextResponse.json(
         { error: "Validation Failure: Missing critical tracking properties inside input frame." }, 
         { status: 400 }
@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
       destinationHubId,
       serviceTierId,
       weightKg: Number(weightKg),
+      imageUrls: body.imageUrls || [],
     });
     
     after(async () => {

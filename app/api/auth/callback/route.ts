@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     response.cookies.set("mh_session_token", `mh_jwt_envelope_${Buffer.from(user.email).toString("base64")}`, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24, // 24-Hour Session Horizon
     });

@@ -27,6 +27,7 @@ interface TrackingState {
   createdAt: string;
   updatedAt: string;
   description: string[];
+  imageUrls: string[];
   nodes: {
     origin: { code: string; name: string; lat: number; lng: number };
     destination: { code: string; name: string; lat: number; lng: number };
@@ -95,6 +96,7 @@ async function getTrackingProfile(trackingCode: string): Promise<TrackingState |
       createdAt: orderData.createdAt,
       updatedAt: orderData.updatedAt,
       description: parsedManifestDescriptions,
+      imageUrls: orderData.imageUrls || [],
       nodes: {
         origin: {
           code: orderData.fromHub?.code || orderData.fromHubCode,

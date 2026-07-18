@@ -170,6 +170,7 @@ export class OrderService {
       destinationHubId: string; 
       serviceTierId: string; 
       weightKg: number; 
+      imageUrls: string[];
     }
   ): Promise<OrderDocument> {
     // 1. Resolve identity context
@@ -227,6 +228,7 @@ export class OrderService {
       isPaid: false,
       createdAt: new Date(),
       updatedAt: new Date(),
+      imageUrls: payload.imageUrls,
     });
   }
 

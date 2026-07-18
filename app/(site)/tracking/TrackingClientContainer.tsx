@@ -41,6 +41,7 @@ interface SeedData {
   createdAt: string;
   updatedAt: string;
   description: string[]; 
+  imageUrls: string[];
   nodes: {
     origin: { code: string; name: string; lat: number; lng: number };
     destination: { code: string; name: string; lat: number; lng: number };
@@ -145,6 +146,9 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
 
   const [showIdentityInput, setShowIdentityInput] = useState<boolean>(false);
   const currentStepIndex = seed.milestones.findIndex(m => m.status === "CURRENT") + 1;
+
+  // Modal State for Image Previews
+  const [activeImageUrl, setActiveImageUrl] = useState<string | null>(null);
 
   const [telemetry, setTelemetry] = useState<TelemetryUpdate>({
     currentLat: nodes.origin.lat,
@@ -262,11 +266,11 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
     }
   };
 
-  // Safely check for array content values from description mapping layer
   const hasValidManifestItems = Array.isArray(seed.description) && seed.description.filter(item => item?.trim()).length > 0;
+  const hasValidImages = Array.isArray(seed.imageUrls) && seed.imageUrls.filter(url => url?.trim()).length > 0;
 
   return (
-    <div className="w-full max-w-7xl bg-[#0D0F12] border-2 border-[#1F262E] p-4 md:p-8 relative shadow-2xl text-slate-200 font-mono rounded-sm space-y-8">
+    <div className="w-full max-w-7xl bg-[#0D0F12] border-2 border-[#1F262E] p-4 md:p-8 relative shadow-2xl text-slate-200 font-mono rounded-sm space-y-8 mx-auto">
       
       {/* Monitor Header Panel */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-6 gap-4">
@@ -279,8 +283,8 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
           </h2>
         </div>
         
-        <div className="flex flex-wrap gap-3 items-center w-full md:w-auto">
-          <div className="bg-[#13171C] border border-slate-800 px-3 py-2 rounded text-[11px] min-w-[180px]">
+        <div className="flex flex-col sm:flex-row gap-3 items-center w-full md:w-auto">
+          <div className="bg-[#13171C] border border-slate-800 px-3 py-2 rounded text-[11px] w-full sm:min-w-[180px]">
             <span className="text-slate-500 block text-[9px] uppercase">ESCROW MATRIX STATUS</span>
             <span className={`font-bold uppercase ${
               settlementState === "PAID" ? "text-emerald-400" : 
@@ -290,7 +294,7 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
             </span>
           </div>
 
-          <div className="bg-[#13171C] border border-slate-800 p-2 rounded text-[11px] min-w-[180px]">
+          <div className="bg-[#13171C] border border-slate-800 p-2 rounded text-[11px] w-full sm:min-w-[180px]">
             <div className="flex justify-between items-center text-[10px]">
               <span className="text-slate-500">SYNC:</span>
               <span className={isSyncing ? "text-[#00F0FF] animate-pulse" : "text-emerald-400"}>
@@ -309,10 +313,10 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Geospatial Map Segment */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-4 w-full">
           <span className="text-[10px] uppercase tracking-widest text-[#00F0FF] font-bold block">// GL_GEOSPATIAL POSITION MATRIX</span>
           
-          <div className="bg-[#07090C] border border-slate-900 rounded p-1 relative overflow-hidden h-[390px] shadow-inner w-full">
+          <div className="bg-[#07090C] border border-slate-900 rounded p-1 relative overflow-hidden h-[300px] md:h-[390px] shadow-inner w-full">
             <div className="absolute top-4 left-4 bg-black/80 border border-slate-800 px-2 py-1 text-[9px] text-[#00F0FF] z-10 rounded-sm uppercase tracking-wider">
               SYS_MAP_GL // INTERCEPT_PATH
             </div>
@@ -404,7 +408,7 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
         </div>
 
         {/* Financial Gateways & Operations Terminal */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-6 w-full">
           {settlementState !== "PAID" ? (
             <div className="space-y-3">
               <span className="text-[10px] uppercase tracking-widest text-[#00F0FF] font-bold block">// MULTI-CHAIN PAYMENT DISPATCH GATEWAY</span>
@@ -463,11 +467,11 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
                   </div>
 
                   <div className="border-t border-slate-900 pt-3 space-y-2">
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                       <span className="text-slate-500 text-[9px] uppercase tracking-wider">GATEWAY VAULT DESTINATION ADDRESS</span>
                       <button 
                         onClick={handleAddressCopy}
-                        className="text-[9px] bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 px-2 py-0.5 rounded-sm transition-all active:scale-95"
+                        className="text-[9px] bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 px-2 py-0.5 rounded-sm transition-all active:scale-95 w-full sm:w-auto text-center"
                       >
                         {copied ? "COPIED TO CLIPBOARD" : "COPY ADDRESS"}
                       </button>
@@ -560,7 +564,7 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
             </div>
           )}
 
-          {/* Dynamic Cargo Manifest Goods Description (Array Iteration Matrix) */}
+          {/* Dynamic Cargo Manifest Goods Description */}
           <div className="space-y-3">
             <span className="text-[10px] uppercase tracking-widest text-[#00F0FF] font-bold block">// CARGO MANIFEST LOGISTICS DESCRIPTION</span>
             <div className="bg-[#101419] border border-slate-800 p-4 rounded-sm text-xs text-slate-300">
@@ -582,8 +586,75 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
               )}
             </div>
           </div>
+
+          {/* Visual Cargo Inspection Module */}
+          <div className="space-y-3">
+            <span className="text-[10px] uppercase tracking-widest text-[#00F0FF] font-bold block">// VISUAL INSPECTION MATRICES</span>
+            <div className="bg-[#101419] border border-slate-800 p-4 rounded-sm">
+              {hasValidImages ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {seed.imageUrls.map((url, idx) => {
+                    const cleanUrl = url?.trim();
+                    if (!cleanUrl) return null;
+                    return (
+                      <button 
+                        key={idx} 
+                        type="button"
+                        onClick={() => setActiveImageUrl(cleanUrl)}
+                        className="relative group border border-slate-800 bg-black/55 overflow-hidden aspect-square flex items-center justify-center rounded-sm hover:border-[#00F0FF]/60 transition-colors duration-200 text-left w-full"
+                      >
+                        <div className="absolute top-1 left-1 bg-black/80 border border-slate-800 px-1 text-[8px] text-slate-400 z-10 font-mono pointer-events-none">
+                          CAM_{String(idx + 1).padStart(2, '0')}
+                        </div>
+                        <img 
+                          src={cleanUrl} 
+                          alt={`Cargo manifest element ${idx + 1}`} 
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="text-xs text-slate-500 tracking-wide p-1">NO OPTICAL METADATA LOGGED</div>
+              )}
+            </div>
+          </div>
+
         </div>
       </div>
+
+      {/* Lightbox / Overlay Popup Modal */}
+      {activeImageUrl && (
+        <div 
+          className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 cursor-zoom-out animate-fadeIn animate-duration-150"
+          onClick={() => setActiveImageUrl(null)}
+        >
+          <div 
+            className="relative max-w-5xl max-h-[85vh] bg-[#0D0F12] border-2 border-[#1F262E] p-1 rounded-sm shadow-2xl cursor-default"
+            onClick={(e) => e.stopPropagation()} // Stop click inside container from closing modal
+          >
+            {/* Top Bar Controls */}
+            <div className="absolute -top-10 left-0 right-0 flex justify-between items-center text-slate-400 font-mono text-[11px]">
+              <span className="text-[#00F0FF] uppercase tracking-wider">// DETAILED OPTICAL DATASTREAM</span>
+              <button 
+                onClick={() => setActiveImageUrl(null)}
+                className="bg-[#13171C] border border-slate-800 text-slate-200 px-2 py-0.5 hover:text-[#FF2E93] hover:border-[#FF2E93]/40 transition-colors"
+              >
+                [ CLOSE ESCAPEMENT ]
+              </button>
+            </div>
+
+            {/* Main Preview Image */}
+            <img 
+              src={activeImageUrl} 
+              alt="Expanded Cargo Preview" 
+              className="max-w-full max-h-[80vh] object-contain rounded-sm select-none"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
