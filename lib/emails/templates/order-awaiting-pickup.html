@@ -1,77 +1,343 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Final Discharge Completed // Terminal Handover</title>
-  <style>
-    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace; color: #E2E8F0; }
-    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
-    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 30px; }
-    .header { font-size: 11px; color: #10B981; font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
-    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 15px; }
-    .pipeline-grid { margin: 25px 0; background: #0D0F12; border: 1px solid #1F262E; padding: 20px; }
-    .log-item { margin-bottom: 15px; font-size: 12px; }
-    .log-item:last-child { margin-bottom: 0; }
-    .log-header { font-weight: bold; }
-    .log-desc { font-size: 11px; color: #64748B; margin-top: 3px; padding-left: 24px; }
-    
-    /* Button Layout Mechanics */
-    .action-container { text-align: center; margin: 25px 0; }
-    .btn-action { display: block; background-color: rgba(16, 185, 129, 0.05); border: 2px solid #10B981; color: #10B981 !important; text-decoration: none; text-align: center; padding: 14px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: all 0.15s ease-in-out; }
-    .btn-action:hover { background-color: #10B981; color: #07090C !important; }
-    
-    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Shipment Is Ready for Pickup</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0D0F12;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#E2E8F0;
+}
+
+.wrapper{
+    width:100%;
+    background:#0D0F12;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.container{
+    max-width:600px;
+    margin:0 auto;
+    background:#07090C;
+    border:1px solid #1F262E;
+}
+
+.header{
+    padding:28px 30px;
+    border-bottom:1px solid #1F262E;
+}
+
+.logo{
+    color:#FFFFFF;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#94A3B8;
+    margin-top:6px;
+    font-size:13px;
+}
+
+.content{
+    padding:30px;
+}
+
+h1{
+    margin:0 0 18px;
+    color:#FFFFFF;
+    font-size:24px;
+    font-weight:600;
+}
+
+p{
+    margin:0 0 18px;
+    color:#CBD5E1;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.summary{
+    background:#101317;
+    border:1px solid #1F262E;
+    border-radius:6px;
+    overflow:hidden;
+    margin:28px 0;
+}
+
+.summary table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.summary td{
+    padding:14px 18px;
+    border-bottom:1px solid #1F262E;
+    font-size:14px;
+}
+
+.summary tr:last-child td{
+    border-bottom:none;
+}
+
+.label{
+    color:#94A3B8;
+}
+
+.value{
+    text-align:right;
+    color:#FFFFFF;
+}
+
+.tracking{
+    color:#10B981;
+    font-weight:bold;
+}
+
+.status{
+    color:#10B981;
+    font-weight:bold;
+}
+
+.timeline{
+    background:#101317;
+    border:1px solid #1F262E;
+    border-radius:6px;
+    padding:22px;
+    margin:30px 0;
+}
+
+.step{
+    padding-bottom:20px;
+    margin-bottom:20px;
+    border-bottom:1px solid #1F262E;
+}
+
+.step:last-child{
+    margin-bottom:0;
+    padding-bottom:0;
+    border-bottom:none;
+}
+
+.step-title{
+    color:#10B981;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.step-text{
+    color:#CBD5E1;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.notice{
+    background:#102016;
+    border-left:4px solid #10B981;
+    padding:18px;
+    margin-top:25px;
+    font-size:13px;
+    line-height:1.7;
+    color:#D1FAE5;
+}
+
+.button{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#10B981;
+    color:#071017;
+    font-weight:bold;
+    padding:15px;
+    border-radius:4px;
+    margin-top:30px;
+}
+
+.link-box{
+    background:#101317;
+    border-left:4px solid #10B981;
+    padding:16px;
+    margin-top:24px;
+    font-size:13px;
+    color:#CBD5E1;
+}
+
+.link{
+    margin-top:10px;
+    color:#7DD3FC;
+    word-break:break-all;
+}
+
+.footer{
+    padding:30px;
+    border-top:1px solid #1F262E;
+    color:#94A3B8;
+    font-size:12px;
+    line-height:1.7;
+}
+
+@media only screen and (max-width:600px){
+
+.wrapper{
+    padding:20px 10px;
+}
+
+.header,
+.content,
+.footer{
+    padding:20px;
+}
+
+.summary td{
+    display:block;
+    width:100%;
+    text-align:left !important;
+}
+
+.value{
+    padding-top:0;
+}
+
+}
+</style>
 </head>
+
 <body>
-  <div class="wrapper">
-    <div class="container">
-      <div class="header">LOGISTICS // FINAL_HANDOVER_PENDING</div>
-      <div class="title">Handover Authorized & Awaiting Final Discharge</div>
-      
-      <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 20px;">
-        Manifest entry <span style="color: #10B981; font-weight: bold;">{{TrackingID}}</span> has closed its session loop. Awaiting pickup.
-      </p>
 
-      <div class="pipeline-grid">
-        <!-- Log Node 3 -->
-        <div class="log-item">
-          <div class="log-header" style="color: #10B981;">[✓] 3 // IN TRANSIT // AIR ESCORT</div>
-          <div class="log-desc">Cross-border flight plan active. Scanning transit airspace for anomalies.</div>
-        </div>
-        <!-- Log Node 4 -->
-        <div class="log-item">
-          <div class="log-header" style="color: #10B981;">[✓] 4 // DESTINATION ARRIVAL</div>
-          <div class="log-desc">Cargo safely offloaded into terminal lockbox array. Awaiting target clearance.</div>
-        </div>
-        <!-- Log Node 5 (FINAL COMPLETED ACTIVE STAGE) -->
-        <div class="log-item">
-          <div class="log-header" style="color: #10B981;">[✓] 5 // FINAL DISCHARGE COMPLETED</div>
-          <div class="log-desc" style="color: #A7F3D0;">Handover will be authorized via uploaded identity documents. Delivery pipeline awaiting termination.</div>
-        </div>
-      </div>
+<!-- Preheader -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+Your shipment has arrived and is ready for pickup.
+</div>
 
-      <!-- Live Tracking Terminal Action Button Wrapper -->
-      <div class="action-container">
-        <!--[if mso]>
-        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{TrackingLink}}" style="height:45px;v-text-anchor:middle;width:536px;" arcsize="0%" strokecolor="#10B981" fillcolor="#0A1A14">
-          <w:anchorlock/>
-          <center style="color:#10B981;font-family:monospace;font-size:12px;font-weight:bold;letter-spacing:1px;">VIEW LIVE ROUTE PROGRESSION →</center>
-        </v:roundrect>
-        <![endif]-->
-        <!--[if !mso]><!-->
-        <a href="{{TrackingLink}}" class="btn-action">VIEW LIVE ROUTE PROGRESSION →</a>
-        <!--<![endif]-->
-      </div>
+<div class="wrapper">
 
-      <p style="font-size: 12px; color: #64748B; text-align: center; margin-top: 25px; font-style: italic;">
-        All telemetry pipelines are now disconnected. Thank you for utilizing Masterhaul Logistics.
-      </p>
-      
-      <div class="footer">
-        MASTERHAUL LOGISTICS INC // COLD STORAGE ARRAY CLOSURE
-      </div>
-    </div>
-  </div>
+<div class="container">
+
+<div class="header">
+<div class="logo">MasterHaul Logistics</div>
+<div class="subtitle">Shipment Update</div>
+</div>
+
+<div class="content">
+
+<h1>Your Shipment Is Ready for Pickup</h1>
+
+<p>
+Hello {{CustomerName}},
+</p>
+
+<p>
+Good news! Your shipment has arrived safely at its destination and is now ready for pickup.
+Please review the information below before visiting the pickup location.
+</p>
+
+<div class="summary">
+
+<table>
+
+<tr>
+<td class="label">Tracking ID</td>
+<td class="value tracking">{{TrackingID}}</td>
+</tr>
+
+<tr>
+<td class="label">Status</td>
+<td class="value status">Ready for Pickup</td>
+</tr>
+
+<tr>
+<td class="label">Pickup Location</td>
+<td class="value">{{PickupLocation}}</td>
+</tr>
+
+<tr>
+<td class="label">Pickup Hours</td>
+<td class="value">{{PickupHours}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="timeline">
+
+<div class="step">
+<div class="step-title">✓ Shipment In Transit</div>
+<div class="step-text">
+Your shipment was transported successfully through our delivery network.
+</div>
+</div>
+
+<div class="step">
+<div class="step-title">✓ Arrived at Destination</div>
+<div class="step-text">
+Your package has reached the destination facility and has been processed.
+</div>
+</div>
+
+<div class="step">
+<div class="step-title">✓ Ready for Pickup</div>
+<div class="step-text">
+Your shipment is available for collection during the listed pickup hours.
+</div>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Before you arrive</strong>
+
+<ul style="margin:10px 0 0 20px;padding:0;">
+<li>Bring a valid government-issued photo ID.</li>
+<li>Have your tracking ID available.</li>
+<li>If someone is collecting on your behalf, they may need authorization and identification.</li>
+</ul>
+</div>
+
+<a href="{{TrackingLink}}" class="button">
+View Pickup Details
+</a>
+
+<div class="link-box">
+
+<strong>Can't open the button?</strong>
+
+<br><br>
+
+Copy and paste this link into your browser:
+
+<div class="link">{{TrackingLink}}</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<strong>MasterHaul Logistics</strong>
+
+<br>
+
+You're receiving this email because shipment notifications are enabled for your order.
+
+If you have any questions, please contact our customer support team.
+
+<br><br>
+
+© {{Year}} MasterHaul Logistics. All rights reserved.
+
+</div>
+
+</div>
+
+</div>
+
 </body>
 </html>

@@ -1,69 +1,351 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Telemetry State Mutation // In Transit</title>
-  <style>
-    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace; color: #E2E8F0; }
-    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
-    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 30px; }
-    .header { font-size: 11px; color: #00F0FF; font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
-    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 20px; }
-    .metrics-row { display: flex; justify-content: space-between; background-color: #0D0F12; padding: 12px; border: 1px solid #1F262E; margin-bottom: 20px; font-size: 11px; }
-    .pipeline-grid { margin: 25px 0; background: #0D0F12; border: 1px solid #1F262E; padding: 20px; }
-    .log-item { margin-bottom: 15px; font-size: 12px; }
-    .log-item:last-child { margin-bottom: 0; }
-    .log-header { font-weight: bold; }
-    .log-desc { font-size: 11px; color: #64748B; margin-top: 3px; padding-left: 24px; }
-    .btn-action { display: block; background-color: rgba(255, 255, 255, 0.02); border: 1px solid #334155; color: #94A3B8; text-decoration: none; text-align: center; padding: 12px; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
-    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Shipment Is On Its Way</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0D0F12;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#E2E8F0;
+}
+
+.wrapper{
+    width:100%;
+    background:#0D0F12;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.container{
+    max-width:600px;
+    margin:0 auto;
+    background:#07090C;
+    border:1px solid #1F262E;
+}
+
+.header{
+    padding:28px 30px;
+    border-bottom:1px solid #1F262E;
+}
+
+.logo{
+    color:#FFFFFF;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#94A3B8;
+    margin-top:6px;
+    font-size:13px;
+}
+
+.content{
+    padding:30px;
+}
+
+h1{
+    margin:0 0 18px;
+    color:#FFFFFF;
+    font-size:24px;
+    font-weight:600;
+}
+
+p{
+    margin:0 0 18px;
+    font-size:14px;
+    line-height:1.7;
+    color:#CBD5E1;
+}
+
+.info-box{
+    background:#101317;
+    border:1px solid #1F262E;
+    border-radius:6px;
+    margin:25px 0;
+    overflow:hidden;
+}
+
+.info-box table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.info-box td{
+    padding:14px 18px;
+    border-bottom:1px solid #1F262E;
+    font-size:14px;
+}
+
+.info-box tr:last-child td{
+    border-bottom:none;
+}
+
+.label{
+    color:#94A3B8;
+}
+
+.value{
+    color:#FFFFFF;
+    text-align:right;
+}
+
+.tracking{
+    color:#00D9FF;
+    font-weight:bold;
+}
+
+.status{
+    color:#10B981;
+    font-weight:bold;
+}
+
+.timeline{
+    background:#101317;
+    border:1px solid #1F262E;
+    border-radius:6px;
+    margin:30px 0;
+    padding:22px;
+}
+
+.step{
+    margin-bottom:22px;
+    padding-bottom:22px;
+    border-bottom:1px solid #1F262E;
+}
+
+.step:last-child{
+    margin-bottom:0;
+    padding-bottom:0;
+    border-bottom:none;
+}
+
+.step-title{
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.complete{
+    color:#10B981;
+}
+
+.current{
+    color:#00D9FF;
+}
+
+.pending{
+    color:#64748B;
+}
+
+.step-text{
+    color:#CBD5E1;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.button{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#00D9FF;
+    color:#071017;
+    font-weight:bold;
+    padding:15px;
+    border-radius:4px;
+    margin-top:30px;
+}
+
+.note{
+    margin-top:24px;
+    background:#101317;
+    border-left:4px solid #00D9FF;
+    padding:16px;
+    font-size:13px;
+    color:#CBD5E1;
+}
+
+.link{
+    margin-top:10px;
+    color:#7DD3FC;
+    word-break:break-all;
+}
+
+.footer{
+    padding:30px;
+    border-top:1px solid #1F262E;
+    color:#94A3B8;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.footer a{
+    color:#7DD3FC;
+    text-decoration:none;
+}
+
+@media only screen and (max-width:600px){
+
+.wrapper{
+    padding:20px 10px;
+}
+
+.header,
+.content,
+.footer{
+    padding:20px;
+}
+
+.info-box td{
+    display:block;
+    width:100%;
+    text-align:left !important;
+}
+
+.value{
+    padding-top:0;
+}
+
+}
+</style>
 </head>
+
 <body>
-  <div class="wrapper">
-    <div class="container">
-      <div class="header">TELEMETRY // ENGINE: IN_TRANSIT</div>
-      <div class="title">Cargo In Transit</div>
-      
-      <p style="font-size: 13px; color: #94A3B8; line-height: 1.6;">
-        Tracking ID <span style="color: #00F0FF; font-weight: bold;">{{TrackingID}}</span> has updated tracking index states. Cargo vector coordinates are active.
-      </p>
 
-      <div class="metrics-row">
-        <div><span style="color: #64748B;">TEMP:</span> <span style="color: #FFFFFF;">{{Temprature}}°C</span></div>
-        <div><span style="color: #64748B;">WEIGHT:</span> <span style="color: #FFFFFF;">{{Weigth}} KG</span></div>
-        <div><span style="color: #64748B;">DIST REMAINING:</span> <span style="color: #FFFFFF;">{{Distance}} KM</span></div>
-      </div>
+<!-- Preheader -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+Your shipment is currently in transit. View the latest tracking updates.
+</div>
 
-      <div class="pipeline-grid">
-        <!-- Log Node 1 -->
-        <div class="log-item">
-          <div class="log-header" style="color: #10B981;">[✓] 1 // MANIFEST SECURED <span style="font-size: 10px; color: #475569; float: right;">19:43:39</span></div>
-          <div class="log-desc">Digital verification signature attached to genesis payload block.</div>
-        </div>
-        <!-- Log Node 2 -->
-        <div class="log-item">
-          <div class="log-header" style="color: #10B981;">[✓] 2 // ARMORED TRANSFER TO NODE</div>
-          <div class="log-desc">Physical package moved into secure holding at originating perimeter base.</div>
-        </div>
-        <!-- Log Node 3 (ACTIVE STAGE) -->
-        <div class="log-item">
-          <div class="log-header" style="color: #00F0FF;">[&gt;] 3 // IN TRANSIT // AIR ESCORT</div>
-          <div class="log-desc" style="color: #94A3B8;">Cross-border flight plan active. Scanning transit airspace for anomalies.</div>
-        </div>
-        <!-- Log Node 4 -->
-        <div class="log-item" style="color: #334155;">
-          <div class="log-header">[ ] 4 // DESTINATION ARRIVAL</div>
-          <div class="log-desc" style="color: #1E293B;">Cargo safely offloaded into terminal lockbox array. Awaiting target clearance.</div>
-        </div>
-      </div>
+<div class="wrapper">
 
-      <a href="{{TrackingLink}}" class="btn-action">INTERCEPT LIVE RADAR PATH</a>
-      
-      <div class="footer">
-        MASTERHAUL LOGISTICS INC // SECURE TRANSIT CORE
-      </div>
-    </div>
-  </div>
+<div class="container">
+
+<div class="header">
+<div class="logo">MasterHaul Logistics</div>
+<div class="subtitle">Shipment Update</div>
+</div>
+
+<div class="content">
+
+<h1>Your Shipment Is On Its Way</h1>
+
+<p>
+Hello {{CustomerName}},
+</p>
+
+<p>
+Good news! Your shipment is currently in transit to its destination.
+You can find the latest shipment details and tracking information below.
+</p>
+
+<div class="info-box">
+
+<table>
+
+<tr>
+<td class="label">Tracking ID</td>
+<td class="value tracking">{{TrackingID}}</td>
+</tr>
+
+<tr>
+<td class="label">Current Status</td>
+<td class="value status">In Transit</td>
+</tr>
+
+<tr>
+<td class="label">Temperature</td>
+<td class="value">{{Temperature}}°C</td>
+</tr>
+
+<tr>
+<td class="label">Weight</td>
+<td class="value">{{Weight}} kg</td>
+</tr>
+
+<tr>
+<td class="label">Remaining Distance</td>
+<td class="value">{{Distance}} km</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="timeline">
+
+<div class="step">
+<div class="step-title complete">✓ Shipment Confirmed</div>
+<div class="step-text">
+Your shipment information has been verified and successfully registered.
+</div>
+</div>
+
+<div class="step">
+<div class="step-title complete">✓ Package Collected</div>
+<div class="step-text">
+Your package has been picked up and transferred to our shipping network.
+</div>
+</div>
+
+<div class="step">
+<div class="step-title current">● Currently In Transit</div>
+<div class="step-text">
+Your shipment is currently travelling toward the destination facility. We'll notify you when it reaches the next checkpoint.
+</div>
+</div>
+
+<div class="step">
+<div class="step-title pending">○ Arrival at Destination</div>
+<div class="step-text">
+Once the shipment reaches the destination facility, we'll prepare it for delivery or pickup.
+</div>
+</div>
+
+</div>
+
+<a href="{{TrackingLink}}" class="button">
+View Tracking
+</a>
+
+<div class="note">
+
+<strong>Can't access the tracking page?</strong>
+
+<br><br>
+
+Copy and paste the following link into your browser:
+
+<div class="link">{{TrackingLink}}</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<strong>MasterHaul Logistics</strong>
+
+<br>
+
+You're receiving this email because you requested shipment updates for your package.
+
+If you have any questions, please contact our support team.
+
+<br><br>
+
+© {{Year}} MasterHaul Logistics. All rights reserved.
+
+</div>
+
+</div>
+
+</div>
+
 </body>
 </html>

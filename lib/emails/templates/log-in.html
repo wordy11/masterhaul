@@ -1,68 +1,231 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terminal Access Node Granted</title>
-  <style>
-    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace, sans-serif; color: #E2E8F0; -webkit-text-size-adjust: 100%; }
-    table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
-    img { border: 0; outline: none; text-decoration: none; }
-    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
-    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 35px; }
-    .header { font-size: 11px; color: #00F0FF; font-weight: bold; letter-spacing: 2px; margin-bottom: 25px; text-transform: uppercase; }
-    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 15px; letter-spacing: -0.5px; }
-    .body-text { font-size: 13px; line-height: 1.6; color: #94A3B8; margin-bottom: 30px; }
-    .action-container { text-align: center; margin: 35px 0; }
-    .btn-action { display: inline-block; background-color: rgba(0, 240, 255, 0.08); border: 2px solid #00F0FF; color: #00F0FF !important; text-decoration: none; text-align: center; padding: 14px 28px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.15s ease-in-out; }
-    .fallback-box { background-color: #0D0F12; border: 1px solid #1F262E; padding: 15px; font-size: 11px; color: #64748B; margin-top: 30px; word-break: break-all; }
-    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 30px; letter-spacing: 0.5px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in to MasterHaul Logistics</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0D0F12;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#E2E8F0;
+    -webkit-text-size-adjust:100%;
+}
+
+table{
+    border-collapse:collapse;
+}
+
+img{
+    border:0;
+    display:block;
+}
+
+.wrapper{
+    width:100%;
+    background:#0D0F12;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.container{
+    max-width:600px;
+    margin:0 auto;
+    background:#07090C;
+    border:1px solid #1F262E;
+}
+
+.header{
+    padding:28px 30px;
+    border-bottom:1px solid #1F262E;
+}
+
+.logo{
+    color:#FFFFFF;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.subtitle{
+    margin-top:6px;
+    color:#94A3B8;
+    font-size:13px;
+}
+
+.content{
+    padding:30px;
+}
+
+h1{
+    margin:0 0 18px;
+    font-size:24px;
+    font-weight:600;
+    color:#FFFFFF;
+}
+
+p{
+    margin:0 0 18px;
+    color:#CBD5E1;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.notice{
+    background:#101317;
+    border-left:4px solid #00D9FF;
+    padding:18px;
+    margin:25px 0;
+    color:#CBD5E1;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.button{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#00D9FF;
+    color:#071017 !important;
+    font-weight:bold;
+    padding:15px;
+    border-radius:4px;
+    margin:30px 0;
+}
+
+.link-box{
+    background:#101317;
+    border-left:4px solid #00D9FF;
+    padding:16px;
+    margin-top:24px;
+    font-size:13px;
+    color:#CBD5E1;
+}
+
+.link{
+    margin-top:10px;
+    color:#7DD3FC;
+    word-break:break-all;
+}
+
+.footer{
+    padding:30px;
+    border-top:1px solid #1F262E;
+    color:#94A3B8;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.footer a{
+    color:#7DD3FC;
+    text-decoration:none;
+}
+
+@media only screen and (max-width:600px){
+
+.wrapper{
+    padding:20px 10px;
+}
+
+.header,
+.content,
+.footer{
+    padding:20px;
+}
+
+}
+</style>
+
 </head>
+
 <body>
-  <table width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#0D0F12">
-    <tr>
-      <td align="center">
-        <div class="wrapper">
-          <div class="container" align="left">
-            
-            <div class="header">SYSTEM // AUTH_GATEWAY</div>
-            
-            <div class="title">Secure Authentication Vector Requested</div>
-            
-            <div class="body-text">
-              An access node sign-in operation was requested for this destination address. Trigger the cryptographic verification pipeline below to authenticate your identity and synchronize your current browser session.
-            </div>
-            
-            <div class="action-container">
-              <!--[if mso]>
-              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://yourdomain.com/api/auth/callback?token=9e4a3b8c7d6e5f4a" style="height:45px;v-text-anchor:middle;width:240px;" arcsize="0%" strokecolor="#00F0FF" fillcolor="#0A141A">
-                <w:anchorlock/>
-                <center style="color:#00F0FF;font-family:monospace;font-size:12px;font-weight:bold;letter-spacing:1.5px;">AUTHENTICATE SESSION</center>
-              </v:roundrect>
-              <![endif]-->
-              <!--[if !mso]><!-->
-              <a href="{{LoginLink}}" class="btn-action">AUTHENTICATE SESSION →</a>
-              <!--<![endif]-->
-            </div>
-            
-            <div class="body-text" style="font-size: 12px; margin-bottom: 0;">
-              <strong>Security Protocol Warning:</strong> This authorization matrix will automatically decompose and expire in exactly 15 minutes. It can only be utilized once.
-            </div>
-            
-            <div class="fallback-box">
-              <span style="color: #94A3B8; font-weight: bold; display: block; margin-bottom: 5px;">[RAW LINK VECTOR]</span>
-              {{LoginLink}}
-            </div>
-            
-            <div class="footer">
-              MASTERHAUL LOGISTICS INC // SECURE LAYER CONTROL // SYSTEM_TIME_2026
-            </div>
-            
-          </div>
-        </div>
-      </td>
-    </tr>
-  </table>
+
+<!-- Hidden preheader -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+Use this secure link to sign in to your MasterHaul Logistics account.
+</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" bgcolor="#0D0F12">
+<tr>
+<td align="center">
+
+<div class="wrapper">
+
+<div class="container">
+
+<div class="header">
+<div class="logo">MasterHaul Logistics</div>
+<div class="subtitle">Secure Sign-In</div>
+</div>
+
+<div class="content">
+
+<h1>Sign In to Your Account</h1>
+
+<p>
+Hello,
+</p>
+
+<p>
+We received a request to sign in to your MasterHaul Logistics account using this email address.
+To continue securely, click the button below.
+</p>
+
+<a href="{{LoginLink}}" class="button">
+Sign In
+</a>
+
+<div class="notice">
+
+<strong>For your security</strong>
+
+<ul style="margin:10px 0 0 20px;padding:0;">
+<li>This sign-in link expires in <strong>15 minutes</strong>.</li>
+<li>The link can only be used once.</li>
+<li>If you didn't request this sign-in, you can safely ignore this email.</li>
+</ul>
+
+</div>
+
+<div class="link-box">
+
+<strong>Can't click the button?</strong>
+
+<br><br>
+
+Copy and paste this link into your browser:
+
+<div class="link">{{LoginLink}}</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<strong>MasterHaul Logistics</strong>
+
+<br>
+
+This email was sent because a sign-in was requested for your account.
+
+If you didn't request this sign-in, no further action is required.
+
+<br><br>
+
+© {{Year}} MasterHaul Logistics. All rights reserved.
+
+</div>
+
+</div>
+
+</div>
+
+</td>
+</tr>
+</table>
+
 </body>
 </html>

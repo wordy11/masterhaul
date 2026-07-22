@@ -1,61 +1,294 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Manifest Order Compiled // Awaiting Payment</title>
-  <style>
-    body { margin: 0; padding: 0; background-color: #0D0F12; font-family: monospace; color: #E2E8F0; }
-    .wrapper { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
-    .container { background-color: #07090C; border: 2px solid #1F262E; padding: 30px; }
-    .header { font-size: 11px; color: #FF2E93; font-weight: bold; letter-spacing: 2px; margin-bottom: 20px; }
-    .title { font-size: 20px; color: #FFFFFF; font-weight: bold; margin-bottom: 15px; }
-    .receipt-box { background-color: #0D0F12; border: 1px solid #1F262E; padding: 20px; margin-bottom: 25px; }
-    .gateway-vault { background-color: #13171C; border: 1px dashed #1F262E; padding: 15px; font-size: 11px; margin-top: 15px; text-align: center; }
-    .vault-address { color: #00F0FF; font-weight: bold; font-size: 13px; margin-top: 5px; word-break: break-all; letter-spacing: 1px; }
-    .btn-action { display: block; background-color: rgba(0, 240, 255, 0.1); border: 2px solid #00F0FF; color: #00F0FF; text-decoration: none; text-align: center; padding: 14px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
-    .footer { font-size: 10px; color: #475569; border-top: 1px solid #1F262E; padding-top: 20px; margin-top: 25px; }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="container">
-      <div class="header">RADAR // INGESTION_GATEWAY</div>
-      <div class="title">Secure Transport Order Placed</div>
-      <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 20px;">
-        Payload routing metrics are locked under <strong>TIER {{ServiceTier}} ({{ServiceTitle}})</strong> clearance parameters. The network ledger is holding the asset pipeline in escrow pending settlement execution.
-      </p>
-      
-      <div class="receipt-box">
-        <table width="100%" cellspacing="0" cellpadding="0" style="font-family: monospace; font-size: 12px;">
-          <tr>
-            <td style="padding: 6px 0; color: #64748B;">TRACKING ID:</td>
-            <td style="padding: 6px 0; color: #00F0FF; font-weight: bold; text-align: right;">{{TrackingID}}</td>
-          </tr>
-          <tr>
-            <td style="padding: 6px 0; color: #64748B;">CURRENT STATUS:</td>
-            <td style="padding: 6px 0; color: #FF2E93; font-weight: bold; text-align: right;">AWAITING PAYMENT</td>
-          </tr>
-          <tr>
-            <td style="padding: 6px 0; color: #64748B;">FLIGHT DISTANCE:</td>
-            <td style="padding: 6px 0; color: #FFFFFF; text-align: right;">{{Distance}} KM</td>
-          </tr>
-          <tr>
-            <td style="padding: 6px 0; color: #64748B;">CARGO WEIGHT:</td>
-            <td style="padding: 6px 0; color: #FFFFFF; text-align: right;">{{Weigth}} KG</td>
-          </tr>
-          <tr>
-            <td style="padding: 6px 0; color: #64748B; font-weight: bold;">TOTAL ESCROW VALUE:</td>
-            <td style="padding: 6px 0; color: #FFFFFF; font-weight: bold; text-align: right; font-size: 15px;">{{Price}} USD</td>
-          </tr>
-        </table>
-      </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Required for Your Shipment</title>
 
-      <a href="{{TrackingLink}}" class="btn-action">EXECUTE PAYMENT →</a>
-      
-      <div class="footer">
-        MASTERHAUL LOGISTICS INC // AUTOMATED PLACEMENT PROTOCOLS
-      </div>
-    </div>
-  </div>
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0D0F12;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#E2E8F0;
+}
+
+.wrapper{
+    width:100%;
+    background:#0D0F12;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.container{
+    max-width:600px;
+    margin:0 auto;
+    background:#07090C;
+    border:1px solid #1F262E;
+}
+
+.header{
+    padding:28px 30px;
+    border-bottom:1px solid #1F262E;
+}
+
+.logo{
+    font-size:18px;
+    font-weight:bold;
+    color:#FFFFFF;
+    letter-spacing:1px;
+}
+
+.subtitle{
+    margin-top:6px;
+    color:#94A3B8;
+    font-size:13px;
+}
+
+.content{
+    padding:30px;
+}
+
+h1{
+    margin:0 0 18px;
+    font-size:24px;
+    color:#FFFFFF;
+    font-weight:600;
+}
+
+p{
+    margin:0 0 18px;
+    color:#CBD5E1;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.summary{
+    background:#101317;
+    border:1px solid #1F262E;
+    border-radius:6px;
+    overflow:hidden;
+    margin:28px 0;
+}
+
+.summary table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.summary td{
+    padding:14px 18px;
+    border-bottom:1px solid #1F262E;
+    font-size:14px;
+}
+
+.summary tr:last-child td{
+    border-bottom:none;
+}
+
+.label{
+    color:#94A3B8;
+}
+
+.value{
+    text-align:right;
+    color:#FFFFFF;
+}
+
+.highlight{
+    color:#00D9FF;
+    font-weight:bold;
+}
+
+.pending{
+    color:#FFC857;
+    font-weight:bold;
+}
+
+.total{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.button{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#00D9FF;
+    color:#071017;
+    font-weight:bold;
+    padding:15px;
+    border-radius:4px;
+    margin:30px 0;
+}
+
+.note{
+    background:#101317;
+    border-left:4px solid #00D9FF;
+    padding:16px;
+    font-size:13px;
+    color:#CBD5E1;
+    margin-top:25px;
+}
+
+.link{
+    word-break:break-all;
+    color:#7DD3FC;
+    font-size:13px;
+}
+
+.footer{
+    padding:30px;
+    border-top:1px solid #1F262E;
+    font-size:12px;
+    color:#94A3B8;
+    line-height:1.7;
+}
+
+.footer a{
+    color:#7DD3FC;
+    text-decoration:none;
+}
+
+@media only screen and (max-width:600px){
+
+.wrapper{
+    padding:20px 10px;
+}
+
+.header,
+.content,
+.footer{
+    padding:20px;
+}
+
+.summary td{
+    display:block;
+    width:100%;
+    text-align:left !important;
+}
+
+.value{
+    padding-top:0;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- Preheader -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+Your shipment request has been received. Complete payment to begin processing your order.
+</div>
+
+<div class="wrapper">
+
+<div class="container">
+
+<div class="header">
+<div class="logo">MasterHaul Logistics</div>
+<div class="subtitle">Shipment Confirmation</div>
+</div>
+
+<div class="content">
+
+<h1>Payment Required</h1>
+
+<p>
+Hello {{CustomerName}},
+</p>
+
+<p>
+Thank you for choosing MasterHaul Logistics.
+We've successfully received your shipment request.
+Your order has been created and is awaiting payment before processing can begin.
+</p>
+
+<div class="summary">
+
+<table>
+
+<tr>
+<td class="label">Tracking ID</td>
+<td class="value highlight">{{TrackingID}}</td>
+</tr>
+
+<tr>
+<td class="label">Service</td>
+<td class="value">{{ServiceTitle}}</td>
+</tr>
+
+<tr>
+<td class="label">Service Tier</td>
+<td class="value">{{ServiceTier}}</td>
+</tr>
+
+<tr>
+<td class="label">Status</td>
+<td class="value pending">Awaiting Payment</td>
+</tr>
+
+<tr>
+<td class="label">Distance</td>
+<td class="value">{{Distance}} km</td>
+</tr>
+
+<tr>
+<td class="label">Weight</td>
+<td class="value">{{Weight}} kg</td>
+</tr>
+
+<tr>
+<td class="label total">Total</td>
+<td class="value total">{{Price}} USD</td>
+</tr>
+
+</table>
+
+</div>
+
+<a href="{{TrackingLink}}" class="button">
+Complete Payment
+</a>
+
+<p style="font-size:13px;color:#94A3B8;">
+Once your payment is confirmed, we'll begin processing your shipment and keep you updated as it moves through each stage.
+</p>
+
+<div class="note">
+
+<strong>Can't click the button?</strong><br><br>
+
+Copy and paste this link into your browser:
+
+<br><br>
+
+<div class="link">{{TrackingLink}}</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<strong>MasterHaul Logistics</strong><br>
+
+This email was sent because a shipment request was created using this email address.
+
+If you have any questions, simply reply to this email or contact our support team.
+
+<br><br>
+
+© {{Year}} MasterHaul Logistics. All rights reserved.
+
+</div>
+
+</div>
+
+</div>
+
 </body>
 </html>
