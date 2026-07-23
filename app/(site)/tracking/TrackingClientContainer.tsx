@@ -121,7 +121,7 @@ export function TrackingClientContainer({ seed }: { seed: SeedData }) {
   const securityTierTitle = seed.serviceTier?.title || "LEVEL 1 STANDARD";
   const nodes = seed.nodes;
 
-  const [selectedAssetKey, setSelectedAssetKey] = useState<SupportedAsset>("USDT_TRON");
+  const [selectedAssetKey, setSelectedAssetKey] = useState<SupportedAsset>("BTC");
   const currentAsset = ASSET_REGISTRY[selectedAssetKey];
   const [copied, setCopied] = useState<boolean>(false);
   const [settlementState, setSettlementState] = useState<SettlementStatus>(
