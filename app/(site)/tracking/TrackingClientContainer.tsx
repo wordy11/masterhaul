@@ -95,7 +95,7 @@ const ASSET_REGISTRY: Record<SupportedAsset, AssetConfig> = {
     ticker: "BTC",
     networkName: "Bitcoin Network",
     protocol: "Native",
-    address: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+    address: "bc1q09e9k7qpetsv79czh4a2tl3n84a0qz0z2z2xku",
     mockConversionRate: 0.000011 
   },
   USDT_TRON: {
